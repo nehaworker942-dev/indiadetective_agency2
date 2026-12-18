@@ -86,6 +86,18 @@ section{padding:48px 0}
 .wrap{max-width:1440px;padding:0 clamp(16px,3vw,44px)}
 .wrap.narrow,.narrow,.panel{max-width:1200px}
 </style>
+  <style>
+#pop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#pop.show{display:flex}
+#pop .box{position:relative;background:#fff;border-top:6px solid #111a33;max-width:460px;width:100%;border-radius:20px;padding:40px 30px 30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:popin .3s ease}
+@keyframes popin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#pop h3{font-size:1.6rem;color:#111a33;margin:0 0 10px}
+#pop p{color:#5d667a;margin:0 0 22px;line-height:1.6}
+#pop .btn:hover{background:#1f4fb0}
+#pop .btn{display:inline-block;padding:15px 34px;border-radius:40px;font-weight:700;font-size:1.05rem;text-decoration:none;background:#2d6cdf;color:#fff;border:0}
+#pop small{display:block;margin-top:18px;color:#5d667a;font-size:.9rem}
+#pop .x{position:absolute;top:12px;right:16px;background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:#111}
+</style>
 </head>
 <body>
 
@@ -116,7 +128,15 @@ section{padding:48px 0}
 </div></footer>
 
 <a class="float" data-wa="Hello, I need help with a confidential enquiry." href="https://wa.me/918739885246?text=Hello%2C%20I%20need%20help%20with%20a%20confidential%20enquiry.">&#128172; WhatsApp</a>
-
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close">&times;</button>
+    <h3 id="pop-t">Need Help Right Now?</h3>
+    <p>Message us on WhatsApp and tell us your concern. We will tell you what can be checked lawfully, and what cannot.</p>
+    <a class="btn" href="https://wa.me/918739885246?text=Hello%2C%20I%20would%20like%20a%20confidential%20consultation.">Chat on WhatsApp</a>
+    <small>Discreet &bull; Lawful &bull; Fee agreed in advance</small>
+  </div>
+</div>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"]');
@@ -124,6 +144,17 @@ document.addEventListener('click', function (e) {
     gtag('event', 'conversion', {'send_to': 'AW-18392501193/x3_GCKnpjMcdEMmXncJE'});
   }
 });
+</script>
+  <script>
+(function(){
+  var pop=document.getElementById("pop");
+  function close(){pop.classList.remove("show");try{sessionStorage.setItem("popSeen","1")}catch(e){}}
+  var seen=false;try{seen=sessionStorage.getItem("popSeen")}catch(e){}
+  if(!seen)setTimeout(function(){pop.classList.add("show")},8000);
+  pop.querySelector(".x").onclick=close;
+  pop.onclick=function(e){if(e.target===pop)close()};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+})();
 </script>
 </body>
 </html>
