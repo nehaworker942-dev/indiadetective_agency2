@@ -1,13 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18392501193"></script>
+<!-- Google tag + WhatsApp/Call tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18642761917"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'AW-18392501193');
+  gtag('config', 'AW-18642761917');
+ 
+  var WHATSAPP = 'KTPGCKfg4NMdEL3xx7lF';
+  var CALL = ''; // call button conversion ka label yahan daalo
+ 
+  function track(label){
+    if (!label) return;
+    gtag('event', 'conversion', {send_to: 'AW-18642761917/' + label});
+  }
+ 
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if (!a) return;
+    if (a.href.indexOf('wa.me') > -1) track(WHATSAPP);
+    else if (a.href.indexOf('tel:') === 0) track(CALL);
+  }, true);
+ 
+  document.addEventListener('submit', function(){ track(WHATSAPP); }, true);
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
